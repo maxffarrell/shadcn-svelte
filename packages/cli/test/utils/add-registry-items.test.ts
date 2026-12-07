@@ -26,7 +26,7 @@ vi.mock("@clack/prompts", () => ({
 
 vi.mock("../../src/utils/registry/index.js", () => ({
 	getRegistryUrl: vi.fn().mockReturnValue("https://example.com/registry"),
-	getRegistryIndex: vi.fn().mockResolvedValue([]),
+	getRegistryIndexForConfig: vi.fn().mockResolvedValue([]),
 	resolveRegistryItems: vi.fn(),
 	fetchRegistryItems: vi.fn(),
 	resolveItemFilePath: vi.fn(),
