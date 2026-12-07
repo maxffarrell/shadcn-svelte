@@ -4,6 +4,7 @@ description: Install and use shadcn-svelte components built on UI SDK.
 ---
 
 <script>
+	import PMExecute from "$lib/components/pm-execute.svelte";
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 </script>
 
@@ -11,13 +12,17 @@ UI SDK is an alternative base for shadcn-svelte components. Choose it when you w
 
 ## Installation
 
-Start with a Svelte 5.33 or later project with Tailwind CSS v4 and a [shadcn-svelte configuration](/docs/installation). Use the registry URL in each component’s installation command to select UI SDK. This example installs the Nova variant of Button. Use the style segment from your project’s configuration when you want a different variant, such as `lyra` or `vega`.
+Start with Svelte 5.33 or later and Tailwind CSS v4. To configure a new project with UI SDK as its default base, run `shadcn-svelte init --base ui-sdk`. To try a component in a [configured project](/docs/installation), pass `--base ui-sdk` to the add command.
+
+<PMExecute command="shadcn-svelte@latest add button --base ui-sdk" />
+
+The named command uses the style in your project's configuration. The direct registry command below pins the Nova variant.
 
 <UiSdkInstall name="button" />
 
 The CLI installs the component's dependencies, including `@ui-sdk/svelte` and `@ui-sdk/core` when required. Import the installed component from your configured UI alias, typically `$lib/components/ui`.
 
-The install targets are the same across bases. If you already installed a component from Bits UI, add its UI SDK version only when you're ready to update any usage that depends on the Bits UI API.
+If your project already uses Bits UI components, follow the [migration guide](/docs/migration/ui-sdk) to replace components and update their call sites gradually.
 
 ## Composition
 
