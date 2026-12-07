@@ -5,6 +5,14 @@
 		"$schema": {
 			"type": "string"
 		},
+		"base": {
+			"description": "Component base used for installs. Defaults to bits-ui.",
+			"type": "string",
+			"enum": [
+				"bits-ui",
+				"ui-sdk"
+			]
+		},
 		"style": {
 			"description": "DEPRECATED IN TAILWIND v4! The style for your components. This cannot be changed after initialization.",
 			"type": "string"
