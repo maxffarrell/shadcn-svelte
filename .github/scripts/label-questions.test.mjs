@@ -91,6 +91,9 @@ test("the repository slop question excludes formatting alone and requires curren
   assert.match(criteria.false, /Markdown or writing style is the only signal/);
   assert.deepEqual(instructions.illustrative_examples, label.examples);
   assert.match(instructions.illustrative_examples[0], /^Do not apply:.*headings/);
-  assert.match(instructions.illustrative_examples[2], /^Apply:.*AI wrote the current/);
+  assert.match(
+    instructions.illustrative_examples[2],
+    /^Apply:.*This description was written by ChatGPT.*That sentence alone is sufficient/
+  );
   assert.match(instructions.illustrative_examples[3], /^Do not apply: another commenter/);
 });
