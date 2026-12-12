@@ -9,6 +9,8 @@
 		class: className,
 		sideOffset = 4,
 		align = "center",
+		// parity-ignore: "fixed" is the Bits positioning strategy that prevents page jumps on open
+		strategy = "fixed",
 		portalProps,
 		...restProps
 	}: PopoverPrimitive.ContentProps & {
@@ -20,7 +22,7 @@
 	<PopoverPrimitive.Content
 		bind:ref
 		data-slot="popover-content"
-		strategy="fixed"
+		{strategy}
 		{sideOffset}
 		{align}
 		class={cn(
