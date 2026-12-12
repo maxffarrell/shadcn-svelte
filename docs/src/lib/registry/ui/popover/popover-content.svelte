@@ -20,6 +20,7 @@
 	<PopoverPrimitive.Content
 		bind:ref
 		data-slot="popover-content"
+		strategy="fixed"
 		{sideOffset}
 		{align}
 		class={cn(
